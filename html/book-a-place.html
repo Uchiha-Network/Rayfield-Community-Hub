@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Place | Rayfield Community Wellbeing Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/subpages-nav.css">
+  <link rel="stylesheet" href="../css/book-a-place.css">
+</head>
+<body data-nav-transition-target="#content-trigger">
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo" aria-label="Rayfield Community Wellbeing Hub - Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">Rayfield</span>
+          <span class="logo-sub">Community Wellbeing</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="book-a-place.html" class="nav-cta">Book a Place</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu(this)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="../index.html" onclick="closeMobileMenu()">Home</a>
+    <a href="services.html" onclick="closeMobileMenu()">Services</a>
+    <a href="events.html" onclick="closeMobileMenu()">Events</a>
+    <a href="news.html" onclick="closeMobileMenu()">News</a>
+    <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+    <a href="book-a-place.html" onclick="closeMobileMenu()" style="color: var(--sage); font-weight: 500;">Book a Place</a>
+  </div>
+
+  <main class="booking-page">
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+      <div class="hero-content">
+        <p class="eyebrow">Rayfield Community Wellbeing Hub</p>
+        <h1>Book a Space</h1>
+        <p class="intro">
+          Reserve our community spaces for meetings, workshops, events, and wellness activities. Spaces are available to community members, organizations, and local groups.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking Form Section -->
+    <section class="booking-section" aria-labelledby="booking-heading">
+      <div class="container">
+        <h2 id="booking-heading">Make a Reservation</h2>
+        
+        <div class="booking-form-container">
+          <form id="booking-form" action="#" method="post" aria-label="Space booking form">
+            <!-- Step 1: Space Selection -->
+            <div class="form-step" data-step="1">
+              <h3>Step 1: Choose a Space</h3>
+              <div class="space-options">
+                <div class="space-option">
+                  <input type="radio" id="community-room-a" name="space" value="community-room-a" required>
+                  <label for="community-room-a" class="space-card">
+                    <div class="space-header">
+                      <h4>Community Room A</h4>
+                      <span class="capacity">Capacity: 50 people</span>
+                    </div>
+                    <p>Large multipurpose room perfect for workshops, meetings, and community gatherings. Includes projector, sound system, and flexible seating.</p>
+                    <div class="pricing">
+                      <span class="price">$50/hour</span>
+                      <span class="note">Non-profit rate: $25/hour</span>
+                    </div>
+                  </label>
+                </div>
+                
+                <div class="space-option">
+                  <input type="radio" id="community-room-b" name="space" value="community-room-b">
+                  <label for="community-room-b" class="space-card">
+                    <div class="space-header">
+                      <h4>Community Room B</h4>
+                      <span class="capacity">Capacity: 30 people</span>
+                    </div>
+                    <p>Medium-sized room ideal for smaller meetings, support groups, and classes. Comfortable seating and natural lighting.</p>
+                    <div class="pricing">
+                      <span class="price">$35/hour</span>
+                      <span class="note">Non-profit rate: $18/hour</span>
+                    </div>
+                  </label>
+                </div>
+                
+                <div class="space-option">
+                  <input type="radio" id="wellness-studio" name="space" value="wellness-studio">
+                  <label for="wellness-studio" class="space-card">
+                    <div class="space-header">
+                      <h4>Wellness Studio</h4>
+                      <span class="capacity">Capacity: 20 people</span>
+                    </div>
+                    <p>Peaceful space designed for yoga, meditation, and wellness workshops. Includes yoga mats, bolsters, and calming ambiance.</p>
+                    <div class="pricing">
+                      <span class="price">$40/hour</span>
+                      <span class="note">Wellness programs: $20/hour</span>
+                    </div>
+                  </label>
+                </div>
+                
+                <div class="space-option">
+                  <input type="radio" id="outdoor-pavilion" name="space" value="outdoor-pavilion">
+                  <label for="outdoor-pavilion" class="space-card">
+                    <div class="space-header">
+                      <h4>Outdoor Pavilion</h4>
+                      <span class="capacity">Capacity: 75 people</span>
+                    </div>
+                    <p>Covered outdoor space perfect for community events, picnics, and outdoor wellness activities. Weather permitting.</p>
+                    <div class="pricing">
+                      <span class="price">$30/hour</span>
+                      <span class="note">Community events: $15/hour</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Date and Time -->
+            <div class="form-step" data-step="2">
+              <h3>Step 2: Select Date & Time</h3>
+              <div class="datetime-grid">
+                <div class="form-group">
+                  <label for="booking-date">Date *</label>
+                  <input type="date" id="booking-date" name="date" required min="" aria-describedby="date-help">
+                  <span id="date-help" class="sr-only">Select your preferred booking date</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="start-time">Start Time *</label>
+                  <select id="start-time" name="start-time" required aria-describedby="start-time-help">
+                    <option value="">Select start time</option>
+                    <option value="08:00">8:00 AM</option>
+                    <option value="09:00">9:00 AM</option>
+                    <option value="10:00">10:00 AM</option>
+                    <option value="11:00">11:00 AM</option>
+                    <option value="12:00">12:00 PM</option>
+                    <option value="13:00">1:00 PM</option>
+                    <option value="14:00">2:00 PM</option>
+                    <option value="15:00">3:00 PM</option>
+                    <option value="16:00">4:00 PM</option>
+                    <option value="17:00">5:00 PM</option>
+                    <option value="18:00">6:00 PM</option>
+                    <option value="19:00">7:00 PM</option>
+                  </select>
+                  <span id="start-time-help" class="sr-only">Select your preferred start time</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="duration">Duration *</label>
+                  <select id="duration" name="duration" required aria-describedby="duration-help">
+                    <option value="">Select duration</option>
+                    <option value="1">1 hour</option>
+                    <option value="2">2 hours</option>
+                    <option value="3">3 hours</option>
+                    <option value="4">4 hours</option>
+                    <option value="6">6 hours</option>
+                    <option value="8">8 hours</option>
+                  </select>
+                  <span id="duration-help" class="sr-only">Select how long you need the space</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="attendees">Number of Attendees *</label>
+                  <input type="number" id="attendees" name="attendees" min="1" max="75" required aria-describedby="attendees-help">
+                  <span id="attendees-help" class="sr-only">Enter the expected number of attendees</span>
+                </div>
+              </div>
+              
+              <div class="availability-notice">
+                <i class="fas fa-info-circle" aria-hidden="true"></i>
+                <span>Availability will be checked after you complete the form. We'll confirm your booking within 24 hours.</span>
+              </div>
+            </div>
+
+            <!-- Step 3: Contact Information -->
+            <div class="form-step" data-step="3">
+              <h3>Step 3: Contact Details</h3>
+              <div class="contact-grid">
+                <div class="form-group">
+                  <label for="booking-name">Full Name *</label>
+                  <input type="text" id="booking-name" name="name" required aria-describedby="booking-name-help">
+                  <span id="booking-name-help" class="sr-only">Enter your full name</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="booking-email">Email Address *</label>
+                  <input type="email" id="booking-email" name="email" required aria-describedby="booking-email-help">
+                  <span id="booking-email-help" class="sr-only">Enter your email address</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="booking-phone">Phone Number *</label>
+                  <input type="tel" id="booking-phone" name="phone" required aria-describedby="booking-phone-help">
+                  <span id="booking-phone-help" class="sr-only">Enter your phone number</span>
+                </div>
+                
+                <div class="form-group">
+                  <label for="organization">Organization/Group Name</label>
+                  <input type="text" id="organization" name="organization" aria-describedby="organization-help">
+                  <span id="organization-help" class="sr-only">Enter your organization or group name if applicable</span>
+                </div>
+              </div>
+              
+              <div class="form-group">
+                <label for="booking-purpose">Purpose of Booking *</label>
+                <textarea id="booking-purpose" name="purpose" rows="4" required placeholder="Please describe the purpose of your booking, activities planned, and any special requirements..." aria-describedby="purpose-help"></textarea>
+                <span id="purpose-help" class="sr-only">Describe the purpose and activities for your booking</span>
+              </div>
+              
+              <div class="form-group">
+                <label for="special-needs">Special Requirements or Accessibility Needs</label>
+                <textarea id="special-needs" name="special-needs" rows="3" placeholder="Please let us know about any accessibility requirements, equipment needs, or special arrangements..." aria-describedby="special-needs-help"></textarea>
+                <span id="special-needs-help" class="sr-only">Describe any special requirements or accessibility needs</span>
+              </div>
+            </div>
+
+            <!-- Step 4: Terms and Confirmation -->
+            <div class="form-step" data-step="4">
+              <h3>Step 4: Terms & Confirmation</h3>
+              
+              <div class="terms-section">
+                <h4>Booking Terms & Conditions</h4>
+                <div class="terms-content">
+                  <p><strong>Payment:</strong> Payment is due at the time of booking confirmation. We accept cash, check, and online payments.</p>
+                  <p><strong>Cancellation:</strong> Cancellations must be made at least 48 hours in advance for a full refund. Late cancellations may forfeit the deposit.</p>
+                  <p><strong>Usage:</strong> Spaces must be used for their intended purpose and in accordance with our community guidelines.</p>
+                  <p><strong>Liability:</strong> Users are responsible for any damage to facilities during their booking period.</p>
+                  <p><strong>Capacity:</strong> Bookings must not exceed the stated capacity limits for safety reasons.</p>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="terms-agree" name="terms-agree" required aria-describedby="terms-help">
+                    <span class="checkmark"></span>
+                    I agree to the booking terms and conditions *
+                  </label>
+                  <span id="terms-help" class="sr-only">Check this box to agree to the booking terms</span>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" id="newsletter-signup" name="newsletter-signup" aria-describedby="newsletter-help">
+                    <span class="checkmark"></span>
+                    Subscribe to our newsletter for updates on programs and events
+                  </label>
+                  <span id="newsletter-help" class="sr-only">Check this box to subscribe to our newsletter</span>
+                </div>
+              </div>
+              
+              <div class="booking-summary">
+                <h4>Booking Summary</h4>
+                <div id="summary-content">
+                  <p>Please complete the form to see your booking summary.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Form Navigation -->
+            <div class="form-navigation">
+              <button type="button" id="prev-step" class="nav-btn secondary" style="display: none;">Previous</button>
+              <div class="step-indicators">
+                <span class="step-indicator active" data-step="1"></span>
+                <span class="step-indicator" data-step="2"></span>
+                <span class="step-indicator" data-step="3"></span>
+                <span class="step-indicator" data-step="4"></span>
+              </div>
+              <button type="button" id="next-step" class="nav-btn primary">Next</button>
+              <button type="submit" id="submit-booking" class="nav-btn primary" style="display: none;">Submit Booking</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Registration Section (shown after booking completion) -->
+    <section id="registration-section" class="registration-section" style="display: none;">
+      <div class="container">
+        <div class="registration-content">
+          <div class="registration-header">
+            <h2>Join Our Community</h2>
+            <p>Create an account to manage your bookings, receive updates, and access exclusive community resources.</p>
+          </div>
+
+          <form id="registration-form" class="registration-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-first-name">First Name *</label>
+                <input type="text" id="reg-first-name" name="firstName" required>
+                <div class="error-message" role="alert"></div>
+              </div>
+              <div class="form-group">
+                <label for="reg-last-name">Last Name *</label>
+                <input type="text" id="reg-last-name" name="lastName" required>
+                <div class="error-message" role="alert"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email Address *</label>
+              <input type="email" id="reg-email" name="email" required>
+              <div class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Password *</label>
+              <input type="password" id="reg-password" name="password" required minlength="8">
+              <div class="error-message" role="alert"></div>
+              <small class="help-text">Password must be at least 8 characters long</small>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm-password">Confirm Password *</label>
+              <input type="password" id="reg-confirm-password" name="confirmPassword" required>
+              <div class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="reg-newsletter" name="newsletter">
+                <span class="checkmark"></span>
+                Subscribe to our newsletter for community updates and events
+              </label>
+            </div>
+
+            <div class="form-group checkbox-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="reg-terms" name="terms" required>
+                <span class="checkmark"></span>
+                I agree to the <a href="#" target="_blank">Terms of Service</a> and <a href="#" target="_blank">Privacy Policy</a> *
+              </label>
+              <div class="error-message" role="alert"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="skip-registration" class="nav-btn secondary">Skip for Now</button>
+              <button type="submit" id="create-account" class="nav-btn primary">Create Account</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div id="content-trigger" aria-hidden="true"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark" style="background: rgba(255,255,255,0.12);" aria-hidden="true">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="logo-text">Rayfield</span>
+              <span class="logo-sub">Community Wellbeing</span>
+            </div>
+          </div>
+          <p>A service of Rayfield Borough Council, supporting residents with health, wellbeing, and community connection since 2025.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="../index.html#services">Mental Health</a></li>
+            <li><a href="../index.html#services">Physical Activity</a></li>
+            <li><a href="../index.html#services">Family Support</a></li>
+            <li><a href="../index.html#services">Older Adults</a></li>
+            <li><a href="../index.html#services">Nutrition</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Hub</h5>
+          <ul>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="book-a-place.html">Book a Place</a></li>
+            <li><a href="news.html">News &amp; Stories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Volunteering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Information</h5>
+          <ul>
+            <li><a href="#">Accessibility Statement</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Equality &amp; Diversity</a></li>
+            <li><a href="#">Rayfield Borough Council</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Rayfield Borough Council. All rights reserved. Registered charity 1234567.</p>
+        <div class="accessibility-badge" aria-label="WCAG 2.1 AA Compliant">
+          <span aria-hidden="true"><i class="fa-solid fa-wheelchair"></i></span> WCAG 2.1 AA
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/subpages-nav.js"></script>
+  <script src="../js/booking.js"></script>
+</body>
+</html>

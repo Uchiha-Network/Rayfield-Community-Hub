@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayfield Community Wellbeing Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body data-nav-transition-target="#services">
+
+<!-- Skip to main content (accessibility) -->
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ───── NAVIGATION ───── -->
+<nav role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a href="#home" class="logo" aria-label="Rayfield Community Wellbeing Hub - Home">
+      <div class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+        </svg>
+      </div>
+      <div>
+        <span class="logo-text">Rayfield</span>
+        <span class="logo-sub">Community Wellbeing</span>
+      </div>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="#home">Home</a></li>
+      <li><a href="html/services.html">Services</a></li>
+      <li><a href="html/events.html">Events</a></li>
+      <li><a href="html/news.html">News</a></li>
+      <li><a href="html/contact.html">Contact</a></li>
+      <li><a href="html/book-a-place.html" class="nav-cta">Book a Place</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu(this)">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+  <a href="#home" onclick="closeMobileMenu()">Home</a>
+  <a href="html/services.html" onclick="closeMobileMenu()">Services</a>
+  <a href="html/events.html" onclick="closeMobileMenu()">Events</a>
+  <a href="html/news.html" onclick="closeMobileMenu()">News</a>
+  <a href="html/contact.html" onclick="closeMobileMenu()">Contact</a>
+  <a href="html/book-a-place.html" onclick="closeMobileMenu()" style="color: var(--sage); font-weight: 500;">Book a Place</a>
+</div>
+
+<main id="main">
+
+<!-- ───── HERO ───── -->
+<section id="home" aria-labelledby="hero-heading">
+  <div class="hero-bg-circle c1" aria-hidden="true"></div>
+  <div class="hero-bg-circle c2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero">
+      <div class="hero-badge" aria-label="Hub is now open">
+        <div class="hero-badge-dot" aria-hidden="true"></div>
+        Now open in Rayfield
+      </div>
+      <h1 id="hero-heading">Your community,<br><em>your wellbeing</em></h1>
+      <p>The Rayfield Community Wellbeing Hub connects local residents with health services, activities, support networks, and friendly faces — all in one place.</p>
+      <div class="hero-actions">
+        <a href="html/services.html" class="btn-primary">Explore Services</a>
+        <a href="html/book-a-place.html" class="btn-secondary">Book a Place</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Hub statistics">
+        <div class="stat-item" role="listitem">
+          <span class="stat-num">40+</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-num">120+</span>
+          <span class="stat-label">Events / Year</span>
+        </div>
+        <div class="stat-item" role="listitem">
+          <span class="stat-num">2,400</span>
+          <span class="stat-label">Residents Helped</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card-stack">
+        <div class="hero-card accent">
+          <div class="card-icon orange" aria-hidden="true"><i class="fa-solid fa-seedling"></i></div>
+          <h4>Mindfulness Sessions</h4>
+          <p>Thursdays at 10am</p>
+          <span class="pill-tag pill-orange">Free</span>
+        </div>
+        <div class="hero-card main">
+          <div class="card-icon green" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+          <h4>Mental Health Support</h4>
+          <p>One-to-one and group sessions available this week</p>
+          <span class="pill-tag pill-green">4 spots left</span>
+        </div>
+        <div class="hero-card secondary">
+          <div class="card-icon purple" style="background: var(--plum-light);" aria-hidden="true"><i class="fa-solid fa-person-walking"></i></div>
+          <h4>Walking Group</h4>
+          <p>Every Saturday, 9am — all fitness levels</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── SERVICES ───── -->
+<section id="services" aria-labelledby="services-heading">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <p class="section-label">What we offer</p>
+        <h2 class="section-title" id="services-heading">Our Services</h2>
+        <p class="section-sub" style="margin-bottom: 0;">A comprehensive range of support to help every resident in our community live well.</p>
+      </div>
+    </div>
+
+    <div class="services-grid" role="list" aria-label="Available services">
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Mental Health and Wellbeing service">
+        <div class="service-icon" style="background: var(--plum-light);" aria-hidden="true"><i class="fa-solid fa-brain"></i></div>
+        <h3>Mental Health &amp; Wellbeing</h3>
+        <p>Counselling, peer support groups, mindfulness classes, and access to IAPT talking therapies for adults and young people.</p>
+        <span class="service-link" aria-label="Learn more about Mental Health and Wellbeing">Learn more →</span>
+      </article>
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Physical Activity service" style="transition-delay: 0.1s">
+        <div class="service-icon" style="background: var(--sage-light);" aria-hidden="true"><i class="fa-solid fa-person-running"></i></div>
+        <h3>Physical Activity</h3>
+        <p>Group fitness classes, guided walks, swimming referrals, and a social sports programme for all ages and abilities.</p>
+        <span class="service-link" aria-label="Learn more about Physical Activity">Learn more →</span>
+      </article>
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Family Support service" style="transition-delay: 0.2s">
+        <div class="service-icon" style="background: var(--terracotta-light);" aria-hidden="true"><i class="fa-solid fa-people-roof"></i></div>
+        <h3>Family Support</h3>
+        <p>Parenting programmes, health visitor sessions, child development support, and family mediation services.</p>
+        <span class="service-link" aria-label="Learn more about Family Support">Learn more →</span>
+      </article>
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Older Adults service" style="transition-delay: 0.05s">
+        <div class="service-icon" style="background: var(--sky-light);" aria-hidden="true"><i class="fa-solid fa-person-cane"></i></div>
+        <h3>Older Adults</h3>
+        <p>Social cafés, befriending services, dementia-friendly activities, and falls prevention classes for over-65s.</p>
+        <span class="service-link" aria-label="Learn more about Older Adults services">Learn more →</span>
+      </article>
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Nutrition and Healthy Eating service" style="transition-delay: 0.15s">
+        <div class="service-icon" style="background: #FEF3C7;" aria-hidden="true"><i class="fa-solid fa-bowl-food"></i></div>
+        <h3>Nutrition &amp; Healthy Eating</h3>
+        <p>Free cooking workshops, dietary advice sessions, and a community food pantry open Monday to Friday.</p>
+        <span class="service-link" aria-label="Learn more about Nutrition and Healthy Eating">Learn more →</span>
+      </article>
+      <article class="service-card fade-up" role="listitem" tabindex="0" aria-label="Social Inclusion service" style="transition-delay: 0.25s">
+        <div class="service-icon" style="background: #FCE7F3;" aria-hidden="true"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Social Inclusion</h3>
+        <p>Language support, volunteering opportunities, community gardens, and integration activities for all residents.</p>
+        <span class="service-link" aria-label="Learn more about Social Inclusion">Learn more →</span>
+      </article>
+    </div>
+
+    <!-- Accordion: Service Details -->
+    <div class="accordion-wrapper" aria-label="Detailed service information">
+      <h3 style="font-size: 20px; margin-bottom: 24px; color: var(--text-dark);">Service details</h3>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-1" onclick="toggleAccordion(this, 'acc-1')">
+          <span>Mental Health Services — Eligibility &amp; Referral</span>
+          <svg class="accordion-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7l5 5 5-5"/></svg>
+        </button>
+        <div class="accordion-body" id="acc-1" role="region">
+          <p>Our mental health services are available to all Rayfield residents aged 16 and over. Self-referral is welcome — no GP referral required for most services. For IAPT talking therapies, you can self-refer via our online form or by calling the hub directly. Sessions are available face-to-face, by phone, or online.</p>
+          <div class="accordion-tags" aria-label="Tags">
+            <span class="tag">Self-referral</span>
+            <span class="tag">Ages 16+</span>
+            <span class="tag">Free</span>
+            <span class="tag">Flexible delivery</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-2" onclick="toggleAccordion(this, 'acc-2')">
+          <span>Physical Activity — What's Available This Month</span>
+          <svg class="accordion-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7l5 5 5-5"/></svg>
+        </button>
+        <div class="accordion-body" id="acc-2" role="region">
+          <p>This month's physical activity programme includes low-impact aerobics (Mon/Wed 9am), a Couch to 5K group (Tues/Thurs 6pm), yoga for beginners (Fri 10am), and weekly Saturday morning guided walks starting at the Hub. All sessions are free with registration. Equipment is provided.</p>
+          <div class="accordion-tags">
+            <span class="tag">All abilities</span>
+            <span class="tag">Free equipment</span>
+            <span class="tag">Indoor &amp; outdoor</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false" aria-controls="acc-3" onclick="toggleAccordion(this, 'acc-3')">
+          <span>Family Support — Current Programmes</span>
+          <svg class="accordion-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 7l5 5 5-5"/></svg>
+        </button>
+        <div class="accordion-body" id="acc-3" role="region">
+          <p>Our Family Support team runs the Triple P Parenting Programme, Baby &amp; You drop-ins on Wednesday mornings, a Young Carers group (2nd Saturday of the month), and a Homework Hub for school-age children (weekdays 3:30–5pm during term time). Childcare support is available on request.</p>
+          <div class="accordion-tags">
+            <span class="tag">All ages</span>
+            <span class="tag">Childcare available</span>
+            <span class="tag">Term &amp; holiday</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───── EVENTS ───── -->
+<section id="events" aria-labelledby="events-heading">
+  <div class="container">
+    <p class="section-label">What's on</p>
+    <h2 class="section-title" id="events-heading">Upcoming Events</h2>
+    <p class="section-sub">Join our workshops, activities, and community sessions. All welcome — most events are free to attend.</p>
+
+    <div class="events-grid" role="list" aria-label="Upcoming events">
+
+      <article class="event-card fade-up" role="listitem">
+        <div class="event-banner" style="background: var(--sage);" aria-hidden="true"></div>
+        <div class="event-body">
+          <div class="event-meta">
+            <div class="event-date-block">
+              <span class="event-day">17</span>
+              <span class="event-month">May</span>
+            </div>
+            <div class="event-info">
+              <span class="event-cat">Mental Health</span>
+              <span class="event-time">10:00 – 12:00</span>
+            </div>
+          </div>
+          <h3>Mindfulness for Anxiety Workshop</h3>
+          <p>A guided introduction to mindfulness techniques for managing everyday anxiety, led by a qualified MBSR instructor.</p>
+          <a href="html/book-a-place.html" class="btn-primary" style="font-size: 13px; padding: 10px 20px;">Book a place</a>
+        </div>
+        <div class="event-footer">
+          <div class="event-spots">
+            <div class="spots-dot spots-amber" aria-hidden="true"></div>
+            <span>6 spots remaining</span>
+          </div>
+          <span style="font-size: 12px; color: var(--text-soft);">Hub Room A</span>
+        </div>
+      </article>
+
+      <article class="event-card fade-up" role="listitem" style="transition-delay: 0.1s">
+        <div class="event-banner" style="background: var(--terracotta);" aria-hidden="true"></div>
+        <div class="event-body">
+          <div class="event-meta">
+            <div class="event-date-block">
+              <span class="event-day">21</span>
+              <span class="event-month">May</span>
+            </div>
+            <div class="event-info">
+              <span class="event-cat">Nutrition</span>
+              <span class="event-time">14:00 – 16:30</span>
+            </div>
+          </div>
+          <h3>Healthy Cooking on a Budget</h3>
+          <p>Hands-on cooking session demonstrating quick, affordable, and nutritious family meals. Ingredients and recipe cards provided.</p>
+          <a href="html/book-a-place.html" class="btn-primary" style="font-size: 13px; padding: 10px 20px; background: var(--terracotta);">Book a place</a>
+        </div>
+        <div class="event-footer">
+          <div class="event-spots">
+            <div class="spots-dot spots-green" aria-hidden="true"></div>
+            <span>Places available</span>
+          </div>
+          <span style="font-size: 12px; color: var(--text-soft);">Kitchen Suite</span>
+        </div>
+      </article>
+
+      <article class="event-card fade-up" role="listitem" style="transition-delay: 0.2s">
+        <div class="event-banner" style="background: var(--plum);" aria-hidden="true"></div>
+        <div class="event-body">
+          <div class="event-meta">
+            <div class="event-date-block">
+              <span class="event-day">24</span>
+              <span class="event-month">May</span>
+            </div>
+            <div class="event-info">
+              <span class="event-cat">Social</span>
+              <span class="event-time">11:00 – 13:00</span>
+            </div>
+          </div>
+          <h3>Community Café &amp; Connections Morning</h3>
+          <p>Drop in for tea, coffee, and a friendly chat. Meet neighbours, find out about local services, and enjoy some gentle activities.</p>
+          <a href="html/book-a-place.html" class="btn-primary" style="font-size: 13px; padding: 10px 20px; background: var(--plum);">Book a place</a>
+        </div>
+        <div class="event-footer">
+          <div class="event-spots">
+            <div class="spots-dot spots-green" aria-hidden="true"></div>
+            <span>Open to all — free</span>
+          </div>
+          <span style="font-size: 12px; color: var(--text-soft);">Main Hall</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── BOOKING ───── -->
+<section id="booking" aria-labelledby="booking-heading">
+  <div class="container">
+    <p class="section-label">Register</p>
+    <h2 class="section-title" id="booking-heading">Book Your Place</h2>
+    <p class="section-sub">Reserve a spot at one of our upcoming events or services. It only takes a few minutes.</p>
+
+    <div class="booking-layout">
+      <div class="booking-form-wrap">
+        <!-- Wizard progress -->
+        <div class="wizard-steps" role="list" aria-label="Booking progress">
+          <div class="wizard-step active" role="listitem" id="step-indicator-1">
+            <div class="step-circle" aria-hidden="true">1</div>
+            <span class="step-label">Choose</span>
+          </div>
+          <div class="wizard-step" role="listitem" id="step-indicator-2">
+            <div class="step-circle" aria-hidden="true">2</div>
+            <span class="step-label">Your details</span>
+          </div>
+          <div class="wizard-step" role="listitem" id="step-indicator-3">
+            <div class="step-circle" aria-hidden="true">3</div>
+            <span class="step-label">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="form-step active" id="form-step-1" aria-labelledby="step1-heading">
+          <h3 id="step1-heading" style="font-size: 20px; margin-bottom: 20px; color: var(--text-dark);">Choose an event</h3>
+          <div class="form-group">
+            <label for="event-select">Select event <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+            <select id="event-select" required aria-required="true">
+              <option value="">— Please select —</option>
+              <option value="mindfulness">Mindfulness for Anxiety Workshop – 17 May</option>
+              <option value="cooking">Healthy Cooking on a Budget – 21 May</option>
+              <option value="cafe">Community Café Morning – 24 May</option>
+              <option value="walking">Saturday Walking Group – 25 May</option>
+              <option value="yoga">Beginner Yoga – 30 May</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="num-places">Number of places</label>
+            <select id="num-places">
+              <option value="1">1 place</option>
+              <option value="2">2 places</option>
+              <option value="3">3 places</option>
+              <option value="4">4 places</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="accessibility-needs">Accessibility requirements <span style="color: var(--text-soft); font-weight: 400;">(optional)</span></label>
+            <textarea id="accessibility-needs" placeholder="Please let us know about any accessibility requirements, dietary needs, or anything else that would help us support your attendance." rows="3"></textarea>
+          </div>
+          <div class="form-actions">
+            <div></div>
+            <button class="btn-next" onclick="nextStep(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="form-step" id="form-step-2" aria-labelledby="step2-heading">
+          <h3 id="step2-heading" style="font-size: 20px; margin-bottom: 20px; color: var(--text-dark);">Your details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="first-name">First name <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+              <input type="text" id="first-name" autocomplete="given-name" required aria-required="true" placeholder="Jane">
+            </div>
+            <div class="form-group">
+              <label for="last-name">Last name <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+              <input type="text" id="last-name" autocomplete="family-name" required aria-required="true" placeholder="Smith">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email address <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+            <input type="email" id="email" autocomplete="email" required aria-required="true" placeholder="jane.smith@example.com">
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone number <span style="color: var(--text-soft); font-weight: 400;">(optional)</span></label>
+            <input type="tel" id="phone" autocomplete="tel" placeholder="+44 7700 000000">
+          </div>
+          <div class="form-group">
+            <label for="postcode">Postcode</label>
+            <input type="text" id="postcode" autocomplete="postal-code" placeholder="LU7 1AA" style="max-width: 140px;">
+          </div>
+          <div class="form-actions">
+            <button class="btn-back" onclick="prevStep(2)">← Back</button>
+            <button class="btn-next" onclick="nextStep(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="form-step" id="form-step-3" aria-labelledby="step3-heading">
+          <h3 id="step3-heading" style="font-size: 20px; margin-bottom: 20px; color: var(--text-dark);">Confirm your booking</h3>
+          <div id="booking-summary" style="background: var(--sage-pale); border-radius: var(--radius-md); padding: 20px; margin-bottom: 20px; font-size: 14px; color: var(--text-mid); line-height: 2;"></div>
+          <div class="form-group" style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 0;">
+            <input type="checkbox" id="terms" style="width: auto; margin-top: 3px; width: 18px; height: 18px;" required aria-required="true">
+            <label for="terms" style="font-size: 13px; color: var(--text-mid); cursor: pointer; font-weight: 400;">I agree to the hub's <a href="#" style="color: var(--sage); text-decoration: underline;">terms and privacy policy</a> and consent to my details being used to process this booking.</label>
+          </div>
+          <div class="form-actions">
+            <button class="btn-back" onclick="prevStep(3)">← Back</button>
+            <button class="btn-next" onclick="submitBooking()">Confirm Booking ✓</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="booking-sidebar" aria-label="Upcoming events sidebar">
+        <div class="sidebar-info-card">
+          <h4>Coming up this month</h4>
+          <ul class="sidebar-event-list">
+            <li><div class="sidebar-dot" aria-hidden="true"></div>Mindfulness Workshop — 17 May</li>
+            <li><div class="sidebar-dot" aria-hidden="true"></div>Healthy Cooking — 21 May</li>
+            <li><div class="sidebar-dot" aria-hidden="true"></div>Community Café — 24 May</li>
+            <li><div class="sidebar-dot" aria-hidden="true"></div>Walking Group — 25 May</li>
+            <li><div class="sidebar-dot" aria-hidden="true"></div>Beginner Yoga — 30 May</li>
+          </ul>
+        </div>
+        <div style="background: var(--terracotta-light); border-radius: var(--radius-lg); padding: 24px; border: 1px solid #E0B5A0;">
+          <h4 style="font-size: 15px; margin-bottom: 10px; color: var(--text-dark);">Need help booking?</h4>
+          <p style="font-size: 13px; color: var(--text-mid); margin-bottom: 14px; line-height: 1.6;">Our team is happy to help you register over the phone or in person at the hub.</p>
+          <a href="tel:01525000000" style="font-size: 14px; font-weight: 500; color: var(--terracotta);"><i class="fa-solid fa-phone icon-inline" aria-hidden="true"></i>01525 000 000</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ───── NEWS ───── -->
+<section id="news" aria-labelledby="news-heading">
+  <div class="container">
+    <p class="section-label">Community voices</p>
+    <h2 class="section-title" id="news-heading">News &amp; Success Stories</h2>
+    <p class="section-sub">Celebrating what's happening in our community and the difference it's making to people's lives.</p>
+
+    <div class="news-grid" role="list" aria-label="News and success stories">
+
+      <article class="news-card featured fade-up" role="listitem">
+        <div class="news-img" style="background: linear-gradient(135deg, #C8DCC9, #6B8F71);" role="img" aria-label="Community garden image">
+          <span class="news-cat-badge">Success Story</span>
+        </div>
+        <div class="news-body">
+          <p class="news-meta">8 May 2025 · Community</p>
+          <h3>"The hub gave me my confidence back" — Margaret's story</h3>
+          <p>After feeling isolated for two years, Margaret, 68, started attending the Thursday social café. Today she volunteers at the hub and leads the community knitting group.</p>
+          <blockquote class="success-quote">"I didn't think anything could pull me out of myself. But this place did — and the people did."</blockquote>
+        </div>
+      </article>
+
+      <article class="news-card fade-up" role="listitem" style="transition-delay: 0.1s">
+        <div class="news-img" style="background: linear-gradient(135deg, #D4E6F1, #4A7FA5);" role="img" aria-label="Walking group image">
+          <span class="news-cat-badge">News</span>
+        </div>
+        <div class="news-body">
+          <p class="news-meta">2 May 2025 · Activity</p>
+          <h3>Walking group reaches 100-member milestone</h3>
+          <p>Our Saturday walking group celebrated its 100th member this month, with routes now extended to include Rayfield Park and the canal towpath.</p>
+        </div>
+      </article>
+
+      <article class="news-card fade-up" role="listitem" style="transition-delay: 0.2s">
+        <div class="news-img" style="background: linear-gradient(135deg, #EEDCD3, #C1714B);" role="img" aria-label="Funding announcement image">
+          <span class="news-cat-badge">Announcement</span>
+        </div>
+        <div class="news-body">
+          <p class="news-meta">28 Apr 2025 · Hub Update</p>
+          <h3>Hub secures funding for new youth wellbeing programme</h3>
+          <p>We're delighted to announce £85,000 of new funding from the National Lottery Community Fund to launch a dedicated 12–25 age group mental health programme this autumn.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───── CONTACT ───── -->
+<section id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="contact-info">
+        <p class="section-label">Get in touch</p>
+        <h2 class="section-title" id="contact-heading">Contact Us</h2>
+        <p>Our friendly team is here to help you find the right service, answer your questions, or just have a chat about what the hub can offer you.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-icon-wrap" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></div>
+            <div class="contact-item-text">
+              <strong>Address</strong>
+              <span>12 Market Square, Rayfield, LU7 1AA</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap" aria-hidden="true"><i class="fa-solid fa-phone"></i></div>
+            <div class="contact-item-text">
+              <strong>Telephone</strong>
+              <a href="tel:01525000000" style="color: var(--sage);">01525 000 000</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap" aria-hidden="true"><i class="fa-solid fa-envelope"></i></div>
+            <div class="contact-item-text">
+              <strong>Email</strong>
+              <a href="mailto:hello@rayfield-wellbeing.gov.uk" style="color: var(--sage);">hello@rayfield-wellbeing.gov.uk</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap" aria-hidden="true"><i class="fa-regular fa-clock"></i></div>
+            <div class="contact-item-text">
+              <strong>Opening hours</strong>
+              <span>Mon–Fri 8:30am–6pm · Sat 9am–1pm</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon-wrap" aria-hidden="true"><i class="fa-solid fa-wheelchair"></i></div>
+            <div class="contact-item-text">
+              <strong>Accessibility</strong>
+              <span>Step-free access, hearing loop, large print available</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-side">
+        <h3>Send us a message</h3>
+        <form onsubmit="handleContactSubmit(event)" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="c-name">Your name <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+              <input type="text" id="c-name" required aria-required="true" autocomplete="name" placeholder="Full name">
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+              <input type="email" id="c-email" required aria-required="true" autocomplete="email" placeholder="you@example.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <select id="c-subject">
+              <option value="">— What is this about? —</option>
+              <option>General enquiry</option>
+              <option>Service information</option>
+              <option>Event or booking query</option>
+              <option>Feedback or suggestion</option>
+              <option>Accessibility support</option>
+              <option>Volunteering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="c-message">Message <span aria-hidden="true" style="color: var(--terracotta);">*</span></label>
+            <textarea id="c-message" rows="4" required aria-required="true" placeholder="How can we help?"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; padding: 14px; font-size: 15px;">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ───── FOOTER ───── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <div class="logo-mark" style="background: rgba(255,255,255,0.12);" aria-hidden="true">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+              <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+            </svg>
+          </div>
+          <div>
+            <span class="logo-text">Rayfield</span>
+            <span class="logo-sub">Community Wellbeing</span>
+          </div>
+        </div>
+        <p>A service of Rayfield Borough Council, supporting residents with health, wellbeing, and community connection since 2025.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">Mental Health</a></li>
+          <li><a href="#services">Physical Activity</a></li>
+          <li><a href="#services">Family Support</a></li>
+          <li><a href="#services">Older Adults</a></li>
+          <li><a href="#services">Nutrition</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Hub</h5>
+        <ul>
+          <li><a href="#events">Events Calendar</a></li>
+          <li><a href="html/book-a-place.html">Book a Place</a></li>
+          <li><a href="#news">News &amp; Stories</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#">Volunteering</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Information</h5>
+        <ul>
+          <li><a href="#">Accessibility Statement</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookies</a></li>
+          <li><a href="#">Equality &amp; Diversity</a></li>
+          <li><a href="#">Rayfield Borough Council</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Rayfield Borough Council. All rights reserved. Registered charity 1234567.</p>
+      <div class="accessibility-badge" aria-label="WCAG 2.1 AA Compliant">
+        <span aria-hidden="true"><i class="fa-solid fa-wheelchair"></i></span> WCAG 2.1 AA
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ───── SUCCESS MODAL ───── -->
+<div class="modal-overlay" id="success-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+  <div class="modal">
+    <div class="modal-icon" aria-hidden="true"><i class="fa-solid fa-check"></i></div>
+    <h3 id="modal-title">Booking confirmed!</h3>
+    <p id="modal-desc">Thank you for registering. A confirmation email will be sent to you shortly. We look forward to seeing you at the hub.</p>
+    <button class="btn-primary" style="width: 100%;" onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title">
+  <div class="modal">
+    <div class="modal-icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></div>
+    <h3 id="contact-modal-title">Message sent!</h3>
+    <p>Thank you for getting in touch. A member of our team will respond within 2 working days.</p>
+    <button class="btn-primary" style="width: 100%;" onclick="closeContactModal()">Close</button>
+  </div>
+</div>
+
+<script src="js/index.js"></script>
+</body>
+</html>

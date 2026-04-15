@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Events | Rayfield Community Wellbeing Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="../css/subpages-nav.css">
+  <link rel="stylesheet" href="../css/events.css">
+</head>
+<body data-nav-transition-target="#content-trigger">
+  <nav role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="../index.html" class="logo" aria-label="Rayfield Community Wellbeing Hub - Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="logo-text">Rayfield</span>
+          <span class="logo-sub">Community Wellbeing</span>
+        </div>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="events.html">Events</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="book-a-place.html" class="nav-cta">Book a Place</a></li>
+      </ul>
+      <button class="hamburger" aria-label="Open mobile menu" aria-expanded="false" aria-controls="mobile-menu" onclick="toggleMenu(this)">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Mobile navigation">
+    <a href="../index.html" onclick="closeMobileMenu()">Home</a>
+    <a href="services.html" onclick="closeMobileMenu()">Services</a>
+    <a href="events.html" onclick="closeMobileMenu()">Events</a>
+    <a href="news.html" onclick="closeMobileMenu()">News</a>
+    <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+    <a href="book-a-place.html" onclick="closeMobileMenu()" style="color: var(--sage); font-weight: 500;">Book a Place</a>
+  </div>
+
+  <main class="events-page">
+    <!-- Hero Section -->
+    <section class="hero" role="banner">
+      <div class="hero-content">
+        <p class="eyebrow">Rayfield Community Wellbeing Hub</p>
+        <h1>Upcoming Events</h1>
+        <p class="intro">
+          Join us for workshops, support groups, and community activities designed to support your wellbeing journey.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filters and Search -->
+    <section class="filters-section" aria-label="Events filters">
+      <div class="filters-container">
+        <div class="search-container">
+          <label for="events-search" class="sr-only">Search events</label>
+          <input type="text" id="events-search" placeholder="Search events..." aria-describedby="search-help-events">
+          <span id="search-help-events" class="sr-only">Type to search through events</span>
+          <button type="button" class="clear-search" aria-label="Clear search" style="display: none;">×</button>
+        </div>
+        
+        <div class="filter-buttons">
+          <button type="button" class="filter-btn active" data-filter="all">All Events</button>
+          <button type="button" class="filter-btn" data-filter="workshops">Workshops</button>
+          <button type="button" class="filter-btn" data-filter="support">Support Groups</button>
+          <button type="button" class="filter-btn" data-filter="fitness">Fitness</button>
+          <button type="button" class="filter-btn" data-filter="social">Social</button>
+        </div>
+        
+        <div class="view-options">
+          <button type="button" class="view-toggle active" data-view="grid" aria-label="Grid view">
+            <i class="fas fa-th" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="view-toggle" data-view="list" aria-label="List view">
+            <i class="fas fa-list" aria-hidden="true"></i>
+          </button>
+          <button type="button" id="bookmarks-toggle" class="view-toggle" aria-label="Show bookmarks">
+            <i class="fas fa-bookmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events Grid -->
+    <section class="events-grid" role="main" aria-label="Events">
+      <div class="events-results" aria-live="polite" aria-atomic="true"></div>
+      
+      <!-- Events Cards -->
+      <div class="events-cards">
+        <!-- Workshop Events -->
+        <article class="event-card" data-category="workshops" data-date="2024-04-15">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Workshop</span>
+              <time datetime="2024-04-15T14:00">April 15, 2024 • 2:00 PM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="workshop-1">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Stress Management Workshop</h3>
+          <p class="event-excerpt">Learn practical techniques for managing stress and building resilience in daily life.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Community Room A</p>
+              <p><strong>Duration:</strong> 2 hours</p>
+              <p><strong>Facilitator:</strong> Dr. Sarah Johnson, Licensed Clinical Psychologist</p>
+              <p>This interactive workshop will cover:</p>
+              <ul>
+                <li>Understanding stress responses</li>
+                <li>Breathing techniques for relaxation</li>
+                <li>Mindfulness practices</li>
+                <li>Building healthy coping strategies</li>
+                <li>Creating a personal stress management plan</li>
+              </ul>
+              <p>Light refreshments will be provided. Space is limited - please register in advance.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="event-card" data-category="support" data-date="2024-04-18">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Support Group</span>
+              <time datetime="2024-04-18T19:00">April 18, 2024 • 7:00 PM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="support-1">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Anxiety Support Group</h3>
+          <p class="event-excerpt">A safe space for individuals experiencing anxiety to share experiences and learn coping strategies.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Wellness Center, Room 204</p>
+              <p><strong>Duration:</strong> 90 minutes</p>
+              <p><strong>Facilitator:</strong> Michael Chen, Peer Support Specialist</p>
+              <p>This weekly support group provides:</p>
+              <ul>
+                <li>A confidential, non-judgmental environment</li>
+                <li>Opportunity to share experiences and coping strategies</li>
+                <li>Education about anxiety disorders</li>
+                <li>Connection with others facing similar challenges</li>
+                <li>Access to additional resources and referrals</li>
+              </ul>
+              <p>No registration required. Drop-ins welcome. Childcare available upon request.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="event-card" data-category="fitness" data-date="2024-04-20">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Fitness</span>
+              <time datetime="2024-04-20T09:00">April 20, 2024 • 9:00 AM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="fitness-1">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Morning Yoga Flow</h3>
+          <p class="event-excerpt">Start your weekend with gentle yoga poses, breathing exercises, and meditation for mind-body wellness.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Outdoor Pavilion (weather permitting) or Community Room B</p>
+              <p><strong>Duration:</strong> 75 minutes</p>
+              <p><strong>Instructor:</strong> Lisa Rodriguez, RYT-500 Yoga Instructor</p>
+              <p>This all-levels class includes:</p>
+              <ul>
+                <li>Gentle warm-up and sun salutations</li>
+                <li>Standing and seated poses for strength and flexibility</li>
+                <li>Pranayama (breath work) exercises</li>
+                <li>Guided meditation and relaxation</li>
+                <li>Props available for modifications</li>
+              </ul>
+              <p>Mats provided. Bring water and wear comfortable clothing. $5 drop-in fee.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="event-card" data-category="social" data-date="2024-04-22">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Social</span>
+              <time datetime="2024-04-22T18:00">April 22, 2024 • 6:00 PM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="social-1">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Community Potluck Dinner</h3>
+          <p class="event-excerpt">Join neighbors for food, fellowship, and fun at our monthly community potluck gathering.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Main Hall</p>
+              <p><strong>Duration:</strong> 3 hours</p>
+              <p><strong>Theme:</strong> "Around the World" - bring a dish from any culture!</p>
+              <p>Family-friendly event featuring:</p>
+              <ul>
+                <li>Potluck-style dinner with diverse cuisines</li>
+                <li>Live music and entertainment</li>
+                <li>Games and activities for all ages</li>
+                <li>Resource tables with community information</li>
+                <li>Raffle prizes and door prizes</li>
+              </ul>
+              <p>Bring a dish to share and your favorite serving utensils. Non-alcoholic beverages provided. Free event!</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="event-card" data-category="workshops" data-date="2024-04-25">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Workshop</span>
+              <time datetime="2024-04-25T10:00">April 25, 2024 • 10:00 AM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="workshop-2">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Nutrition for Mental Health</h3>
+          <p class="event-excerpt">Discover how food choices can support mental wellbeing and learn to create brain-healthy meals.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Teaching Kitchen</p>
+              <p><strong>Duration:</strong> 3 hours (includes hands-on cooking)</p>
+              <p><strong>Instructor:</strong> Maria Gonzalez, Registered Dietitian</p>
+              <p>This interactive workshop covers:</p>
+              <ul>
+                <li>Nutrients that support brain health</li>
+                <li>Foods that may impact mood and energy</li>
+                <li>Meal planning for mental wellness</li>
+                <li>Hands-on cooking demonstration</li>
+                <li>Recipe packets and shopping guides</li>
+              </ul>
+              <p>Participants will prepare and taste brain-boosting recipes. Vegetarian options available. $15 materials fee.</p>
+            </div>
+          </details>
+        </article>
+
+        <article class="event-card" data-category="support" data-date="2024-04-27">
+          <div class="event-header">
+            <div class="event-meta">
+              <span class="event-category">Support Group</span>
+              <time datetime="2024-04-27T14:00">April 27, 2024 • 2:00 PM</time>
+            </div>
+            <button class="bookmark-btn" aria-label="Bookmark this event" data-id="support-2">
+              <i class="far fa-bookmark" aria-hidden="true"></i>
+            </button>
+          </div>
+          <h3 class="event-title">Family Wellness Day</h3>
+          <p class="event-excerpt">A day of activities and workshops designed for families to learn and grow together in wellness.</p>
+          <details class="event-details">
+            <summary class="read-more">Read more</summary>
+            <div class="event-content">
+              <p><strong>Location:</strong> Entire Community Center</p>
+              <p><strong>Duration:</strong> 4 hours</p>
+              <p><strong>Activities:</strong> Multiple concurrent sessions</p>
+              <p>Family-focused activities include:</p>
+              <ul>
+                <li>Parent-child yoga sessions</li>
+                <li>Family cooking classes</li>
+                <li>Art therapy workshops</li>
+                <li>Story time and relaxation spaces</li>
+                <li>Health screenings for all ages</li>
+                <li>Resource fair with local services</li>
+              </ul>
+              <p>Open to all family configurations. Light lunch provided. Free event with registration recommended.</p>
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bookmarks Sidebar -->
+    <aside class="bookmarks-sidebar" aria-label="Bookmarked events">
+      <div class="sidebar-header">
+        <h2>Bookmarked Events</h2>
+        <button type="button" class="sidebar-toggle" aria-label="Toggle bookmarks sidebar">
+          <i class="fas fa-chevron-left" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="bookmarks-list" aria-live="polite">
+        <p class="no-bookmarks">No bookmarked events yet. Click the bookmark icon on events you want to save.</p>
+      </div>
+    </aside>
+
+    <div id="content-trigger" aria-hidden="true"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo">
+            <div class="logo-mark" style="background: rgba(255,255,255,0.12);" aria-hidden="true">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 2C7.5 2 5 4 5 7c0 4 5 9 5 9s5-5 5-9c0-3-2.5-5-5-5zm0 6.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"/>
+              </svg>
+            </div>
+            <div>
+              <span class="logo-text">Rayfield</span>
+              <span class="logo-sub">Community Wellbeing</span>
+            </div>
+          </div>
+          <p>A service of Rayfield Borough Council, supporting residents with health, wellbeing, and community connection since 2025.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="../index.html#services">Mental Health</a></li>
+            <li><a href="../index.html#services">Physical Activity</a></li>
+            <li><a href="../index.html#services">Family Support</a></li>
+            <li><a href="../index.html#services">Older Adults</a></li>
+            <li><a href="../index.html#services">Nutrition</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Hub</h5>
+          <ul>
+            <li><a href="events.html">Events Calendar</a></li>
+            <li><a href="book-a-place.html">Book a Place</a></li>
+            <li><a href="news.html">News &amp; Stories</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="#">Volunteering</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Information</h5>
+          <ul>
+            <li><a href="#">Accessibility Statement</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Cookies</a></li>
+            <li><a href="#">Equality &amp; Diversity</a></li>
+            <li><a href="#">Rayfield Borough Council</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Rayfield Borough Council. All rights reserved. Registered charity 1234567.</p>
+        <div class="accessibility-badge" aria-label="WCAG 2.1 AA Compliant">
+          <span aria-hidden="true"><i class="fa-solid fa-wheelchair"></i></span> WCAG 2.1 AA
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../js/subpages-nav.js"></script>
+  <script src="../js/events.js"></script>
+</body>
+</html>
